@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crew360 — For Enterprise (Design Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-mid: #1c3a63;
+      --primary: #3080ea;
+      --primary-hover: #1d66c5;
+      --primary-50: #cee3ff;
+      --primary-100: #5e98e4;
+      --bg: #f2f2f2;
+      --neutral-50: #f5f7fa;
+      --neutral-100: #dfe3e9;
+      --neutral-200: #a2a2a2;
+      --neutral-300: #5a5a5a;
+      --text: #0a0a0a;
+      --surface: #ffffff;
+      --green: #388e3c;
+      --orange: #ff7043;
+      --font-display: "Manrope", system-ui, sans-serif;
+      --font-body: "Poppins", system-ui, sans-serif;
+      --radius: 16px;
+      --shadow-sm: 0 2px 10px rgba(11, 31, 58, 0.06);
+      --shadow-md: 0 12px 32px rgba(11, 31, 58, 0.10);
+      --shadow-lg: 0 24px 48px rgba(11, 31, 58, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      margin: 0;
+      line-height: 1.2;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Preview Banner */
+    .preview-banner {
+      background: #fff8e6;
+      border-bottom: 1px solid #f0dca8;
+      color: #5c4308;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .preview-banner strong { font-weight: 600; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--neutral-100);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--navy);
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--neutral-300);
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-links a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-nav { padding: 10px 18px; font-size: 13px; }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--neutral-100);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--neutral-100);
+      background: #fff;
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 65%, #234b80 100%);
+      color: #fff;
+      padding: 76px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(206, 227, 255, 0.14);
+      border: 1px solid rgba(206, 227, 255, 0.28);
+      color: var(--primary-50);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 560px;
+      margin: 0 0 32px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-photo-placeholder {
+      background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+      border: 1px dashed rgba(206, 227, 255, 0.45);
+      border-radius: 20px;
+      padding: 32px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .photo-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(11, 31, 58, 0.75);
+      color: var(--primary-50);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero-photo-caption {
+      background: rgba(11, 31, 58, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* Sections */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--neutral-50); }
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+    .section-header.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--neutral-300);
+      margin: 0;
+    }
+
+    /* Who we serve */
+    .serve-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .serve-card {
+      background: var(--surface);
+      border: 1px solid var(--neutral-100);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .serve-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-50);
+      color: var(--primary-hover);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+    .serve-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .serve-card p {
+      font-size: 13px;
+      color: var(--neutral-300);
+      margin: 0;
+    }
+
+    /* Why Crew360 (6 cards) */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--neutral-100);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .why-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .why-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .why-card p {
+      font-size: 14px;
+      color: var(--neutral-300);
+      margin: 0;
+    }
+
+    /* Section 4: Dashboard + Mobile Preview */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+    .dash-frame {
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-100);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .dash-topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .dash-badge {
+      background: rgba(206, 227, 255, 0.16);
+      color: var(--primary-50);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .dash-body { padding: 20px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--neutral-100);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 11px; color: var(--neutral-300); margin-bottom: 4px; }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .kpi-val.warn { color: var(--orange); }
+    .dash-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .dash-panel {
+      background: #fff;
+      border: 1px solid var(--neutral-100);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .dash-panel h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .vessel-row { margin-bottom: 12px; }
+    .vessel-row:last-child { margin-bottom: 0; }
+    .vessel-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--neutral-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 126px;
+      padding-top: 12px;
+    }
+    .chart-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .chart-num { font-size: 10px; font-weight: 600; color: var(--navy); }
+    .chart-bar {
+      width: 100%;
+      max-width: 30px;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--navy-mid) 100%);
+      border-radius: 6px 6px 2px 2px;
+    }
+    .chart-lbl { font-size: 11px; color: var(--neutral-300); }
+
+    /* Mobile App Frame */
+    .phone-frame {
+      background: var(--navy);
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .phone-screen {
+      background: var(--neutral-50);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .phone-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: #fff;
+      padding: 20px 16px 18px;
+    }
+    .phone-pill {
+      display: inline-block;
+      background: rgba(56, 142, 60, 0.25);
+      border: 1px solid rgba(134, 239, 172, 0.4);
+      color: #bbf7d0;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .phone-body { padding: 14px; display: grid; gap: 10px; }
+    .phone-card {
+      background: #fff;
+      border: 1px solid var(--neutral-100);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .phone-card strong { display: block; color: var(--navy); margin-bottom: 2px; }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--neutral-50);
+      border: 1px solid var(--neutral-100);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary-50);
+      color: var(--primary-hover);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* How it works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--neutral-100);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .step-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step-card p { font-size: 13px; color: var(--neutral-300); margin: 0; }
+
+    /* Privacy */
+    .privacy-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .privacy-box h2 { font-size: clamp(24px, 2.8vw, 34px); margin-bottom: 14px; }
+    .privacy-box p { color: rgba(255,255,255,0.84); font-size: 15px; margin: 0; }
+    .privacy-cols { display: grid; gap: 14px; }
+    .privacy-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .privacy-card h4 { font-size: 14px; color: var(--primary-50); margin-bottom: 6px; }
+    .privacy-card p { font-size: 13px; color: rgba(255,255,255,0.85); margin: 0; }
+
+    /* Recognition & Trust */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .trust-card {
+      background: #fff;
+      border: 1px solid var(--neutral-100);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--primary-50);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .trust-card h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .trust-card p { font-size: 14px; color: var(--neutral-300); margin: 0; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--neutral-100);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--neutral-300);
+    }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-icon { font-size: 18px; color: var(--primary); transition: transform 0.2s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* Final CTA */
+    .final-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 76px 24px;
+    }
+    .final-cta h2 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 14px; }
+    .final-cta p {
+      color: rgba(255,255,255,0.85);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #071427;
+      color: rgba(255,255,255,0.72);
+      padding: 28px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .showcase-grid, .privacy-box { grid-template-columns: 1fr; }
+      .serve-grid, .why-grid, .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .dash-panels, .trust-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-links, .nav-actions .btn-nav { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .serve-grid, .why-grid, .steps-grid, .highlights-grid { grid-template-columns: 1fr; }
+      .privacy-box { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner">
+    <strong>Design Preview for Chris:</strong> Proposed layout &amp; Crew360 brand palette. Dashboard metrics are illustrative sample data; replace with final maritime photography &amp; product screenshots.
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./assets/logo.svg" alt="Crew360 Logo" />
+        <span>Crew360</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#">Home</a>
+        <a href="#">About Us</a>
+        <a href="#">For Seafarers</a>
+        <a href="for-enterprise.html" class="active">For Enterprise</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="schedule-a-demo.html" class="btn btn-primary btn-nav">Schedule a Demo</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">For Seafarers</a>
+      <a href="for-enterprise.html" class="active">For Enterprise</a>
+      <a href="#">Contact</a>
+      <a href="schedule-a-demo.html" class="btn btn-primary">Schedule a Demo</a>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Crew360 Enterprise</span>
+        <h1>Empower Your Crew. Strengthen Your Fleet.</h1>
+        <p>
+          Give your seafarers access to professional wellbeing support, mental health resources and digital tools designed for life at sea, all through one enterprise platform.
+        </p>
+        <div class="hero-ctas">
+          <a href="schedule-a-demo.html" class="btn btn-primary">Schedule a Demo</a>
+          <a href="#solutions" class="btn btn-outline-light">Explore Solutions</a>
+        </div>
+      </div>
+      <div class="hero-photo-placeholder">
+        <span class="photo-tag">Visual Direction: Authentic Maritime Photography</span>
+        <div class="hero-photo-caption">
+          <strong>Hero Image Brief for Chris:</strong><br />
+          Feature authentic maritime workforce photography (seafarers on deck / bridge crew in real vessel environments) rather than generic corporate or healthcare stock photos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Who We Serve -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Who We Serve</div>
+        <h2 class="section-title">Built for maritime organisations across the fleet</h2>
+        <p class="section-subtitle">
+          Our enterprise wellbeing solution supports organisations responsible for seafarer welfare, crew operations, and vessel readiness.
+        </p>
+      </div>
+      <div class="serve-grid">
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg>
+          </div>
+          <h3>Shipping companies</h3>
+          <p>Deliver consistent wellbeing support across owned and chartered vessels.</p>
+        </div>
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Crew management companies</h3>
+          <p>Manage seafarer onboarding, contracts, and premium access in one place.</p>
+        </div>
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <h3>Ship and fleet managers</h3>
+          <p>Track licence allocation and engagement trends across multiple fleets.</p>
+        </div>
+        <div class="serve-card">
+          <div class="serve-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Offshore companies</h3>
+          <p>Support offshore teams working in demanding, isolated rotations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Why Crew360 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-kicker">Why Crew360</div>
+        <h2 class="section-title">Why Crew360 for your organisation?</h2>
+        <p class="section-subtitle">Practical wellbeing infrastructure tailored for maritime operations and life at sea.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="serve-icon">♥</div>
+          <h3>Crew wellbeing</h3>
+          <p>Support the mental and emotional wellbeing of seafarers.</p>
+        </div>
+        <div class="why-card">
+          <div class="serve-icon">⚓</div>
+          <h3>Fleet management</h3>
+          <p>Manage crew wellbeing subscriptions across multiple vessels.</p>
+        </div>
+        <div class="why-card">
+          <div class="serve-icon">🩺</div>
+          <h3>Professional support</h3>
+          <p>Connect seafarers with qualified wellbeing professionals.</p>
+        </div>
+        <div class="why-card">
+          <div class="serve-icon">📊</div>
+          <h3>Wellbeing insights</h3>
+          <p>Understand anonymised workforce wellbeing trends.</p>
+        </div>
+        <div class="why-card">
+          <div class="serve-icon">🤝</div>
+          <h3>Crew retention</h3>
+          <p>Build a workplace culture that prioritises people.</p>
+        </div>
+        <div class="why-card">
+          <div class="serve-icon">🌊</div>
+          <h3>Designed for life at sea</h3>
+          <p>Wellbeing resources designed with limited connectivity in mind.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Enterprise Dashboard & Mobile App -->
+  <section class="section" id="solutions">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Platform Overview</div>
+        <h2 class="section-title">One enterprise portal. Direct crew access at sea.</h2>
+        <p class="section-subtitle">
+          Centralise fleet licensing and contract tracking in Crew360 Enterprise while seafarers access confidential support through the Crew360 mobile app.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <!-- Enterprise Dashboard Concept -->
+        <div class="dash-frame">
+          <div class="dash-topbar">
+            <strong>Crew360 Enterprise — Fleet Dashboard</strong>
+            <span class="dash-badge">Illustrative Sample Data</span>
+          </div>
+          <div class="dash-body">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Total vessels</div>
+                <div class="kpi-val">12</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Enrolled seafarers</div>
+                <div class="kpi-val">240</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Active premium licences</div>
+                <div class="kpi-val">218</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Contracts expiring soon</div>
+                <div class="kpi-val warn">22</div>
+              </div>
+            </div>
+
+            <div class="dash-panels">
+              <div class="dash-panel">
+                <h4>Fleet Overview</h4>
+                <div class="vessel-row">
+                  <div class="vessel-meta"><span>MV Ocean Star</span><strong>24 / 25 licences</strong></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:96%"></div></div>
+                </div>
+                <div class="vessel-row">
+                  <div class="vessel-meta"><span>MV Atlantic Grace</span><strong>20 / 24 licences</strong></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:83%"></div></div>
+                </div>
+                <div class="vessel-row">
+                  <div class="vessel-meta"><span>MV Horizon</span><strong>28 / 30 licences</strong></div>
+                  <div class="progress-track"><div class="progress-fill" style="width:93%"></div></div>
+                </div>
+              </div>
+
+              <div class="dash-panel">
+                <h4>Platform Engagement (Active Users)</h4>
+                <div class="chart-bars">
+                  <div class="chart-col"><span class="chart-num">62</span><div class="chart-bar" style="height:26%"></div><span class="chart-lbl">Jul</span></div>
+                  <div class="chart-col"><span class="chart-num">95</span><div class="chart-bar" style="height:40%"></div><span class="chart-lbl">Aug</span></div>
+                  <div class="chart-col"><span class="chart-num">88</span><div class="chart-bar" style="height:37%"></div><span class="chart-lbl">Sep</span></div>
+                  <div class="chart-col"><span class="chart-num">142</span><div class="chart-bar" style="height:60%"></div><span class="chart-lbl">Oct</span></div>
+                  <div class="chart-col"><span class="chart-num">186</span><div class="chart-bar" style="height:78%"></div><span class="chart-lbl">Nov</span></div>
+                  <div class="chart-col"><span class="chart-num">210</span><div class="chart-bar" style="height:90%"></div><span class="chart-lbl">Dec</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seafarer Mobile App Preview -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <span class="phone-pill">Company-Sponsored Premium</span>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16px;">Crew360 Mobile App</div>
+              <div style="font-size:11px;opacity:0.8;">Private seafarer companion</div>
+            </div>
+            <div class="phone-body">
+              <div class="phone-card">
+                <strong>Daily Mood Check-In</strong>
+                <span style="color:var(--neutral-300)">Offline-ready tracking at sea</span>
+              </div>
+              <div class="phone-card">
+                <strong>Confidential Counselling</strong>
+                <span style="color:var(--neutral-300)">Book sessions with maritime-aware professionals</span>
+              </div>
+              <div class="phone-card">
+                <strong>MLC 2006 &amp; Rights Hub</strong>
+                <span style="color:var(--neutral-300)">Clear guidance on seafarer contracts &amp; rights</span>
+              </div>
+              <div class="phone-card">
+                <strong>Private Journal &amp; Resources</strong>
+                <span style="color:var(--neutral-300)">100% private to the individual seafarer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-item"><span class="check-dot">✓</span>Centralised fleet and vessel management</div>
+        <div class="highlight-item"><span class="check-dot">✓</span>Seafarer onboarding and management</div>
+        <div class="highlight-item"><span class="check-dot">✓</span>Premium licence allocation</div>
+        <div class="highlight-item"><span class="check-dot">✓</span>Employment contract countdown &amp; auto-expiry</div>
+        <div class="highlight-item"><span class="check-dot">✓</span>Anonymised wellbeing &amp; engagement analytics</div>
+        <div class="highlight-item"><span class="check-dot">✓</span>Enterprise subscription management</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: How It Works -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-kicker">Onboarding Flow</div>
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">From organisation setup to active seafarer support in five clear steps.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Register your organisation</h3>
+          <p>Create your Crew360 enterprise account.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Set up your fleet</h3>
+          <p>Add vessels and assign seafarers.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Activate premium licences</h3>
+          <p>Give your seafarers access to premium features for their contract duration.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Empower your crew</h3>
+          <p>Seafarers access their benefits through the Crew360 mobile app.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">05</div>
+          <h3>Measure impact</h3>
+          <p>Monitor aggregate engagement and wellbeing trends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Privacy & Confidentiality -->
+  <section class="section">
+    <div class="container">
+      <div class="privacy-box">
+        <div>
+          <div class="section-kicker" style="color:var(--primary-50)">Privacy &amp; Confidentiality</div>
+          <h2>Their wellbeing. Their privacy. Your peace of mind.</h2>
+          <p>
+            Trust is essential for seafarers to use wellbeing support. Personal therapy conversations, private journals, and individual mental health information are never accessible to employers.
+          </p>
+        </div>
+        <div class="privacy-cols">
+          <div class="privacy-card">
+            <h4>What Seafarers Keep Private</h4>
+            <p>1-on-1 counselling conversations, personal mood entries, private journals, and individual mental health records.</p>
+          </div>
+          <div class="privacy-card">
+            <h4>What Organisations Receive</h4>
+            <p>Administrative licence &amp; contract status plus anonymised, aggregated engagement and wellbeing trends.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Recognition & Trust -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-kicker">Recognition &amp; Trust</div>
+        <h2 class="section-title">Recognised in the maritime ecosystem</h2>
+        <p class="section-subtitle">Backed by industry recognition and maritime innovation programmes.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-badge">★</div>
+          <div>
+            <h3>Maritime Rising Star Award</h3>
+            <p>Recognised for innovation in seafarer mental health, digital wellbeing, and maritime workforce support.</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-badge">⚓</div>
+          <div>
+            <h3>NIMASA NBEAP Accelerator Program</h3>
+            <p>Participant in the Nigerian Maritime Administration and Safety Agency (NIMASA) NBEAP Accelerator program.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-kicker">FAQ</div>
+        <h2 class="section-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-btn">How does enterprise licensing work?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">Organisations purchase premium licence seats for their fleet and allocate them to enrolled seafarers through the Crew360 Enterprise portal.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">Can we manage multiple vessels?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">Yes. Crew360 Enterprise supports multi-fleet and multi-vessel management, letting you organise crew and track licence usage vessel by vessel.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">What happens when a seafarer's contract expires?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">Enterprise licences follow the seafarer's contract countdown and automatically expire or transition when the contract ends, freeing seats for incoming crew.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">Can existing Crew360 users receive company-sponsored premium access?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">Yes. Existing Crew360 users can be linked to your organisation so their account receives company-sponsored premium access without losing their personal history.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">Can employers access private wellbeing information?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">No. Individual therapy chats, private journals, and personal mental health data remain strictly confidential. Employers only see administrative status and anonymised aggregate insights.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">How does Crew360 work with limited internet connectivity?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">Crew360 is built for life at sea, with lightweight interfaces and offline-capable resources so seafarers can log check-ins and access core tools even on low-bandwidth vessel connections.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn">How much does an enterprise subscription cost?<span class="faq-icon">+</span></button>
+          <div class="faq-answer">Enterprise pricing is tailored to your fleet size and crew count. Schedule a demo with our team for a custom quotation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: Final CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>A healthier crew. A stronger maritime workforce.</h2>
+      <p>Discover how Crew360 can support your organisation and the people who keep your fleet moving.</p>
+      <a href="schedule-a-demo.html" class="btn btn-primary">Schedule a Demo</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./assets/logo.svg" alt="Crew360" style="width:24px;height:24px;border-radius:4px;" />
+        <span>© Crew360 · Enterprise Wellbeing Platform</span>
+      </div>
+      <div>Home · About Us · For Seafarers · For Enterprise · Contact · Schedule a Demo</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.faq-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
